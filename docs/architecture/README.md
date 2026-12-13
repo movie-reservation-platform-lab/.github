@@ -4,6 +4,8 @@ This document describes the demo topology, service boundaries and signal paths.
 Pinned source links identify inspected baselines; the selected deployment revision
 is authoritative for runtime behavior.
 
+**Next change** — [Separate the shared infrastructure](https://github.com/movie-reservation-platform-lab/movie-platform-infra/issues/102), then [give each component an ECS service](https://github.com/movie-reservation-platform-lab/movie-platform-infra/issues/103). The diagram below shows the shared task that exists today.
+
 ## 1. Request flow and deployment boundary
 
 ```mermaid
@@ -47,6 +49,9 @@ worker, not a durable database. Reloading the browser should read current state,
 but task replacement can discard it. A task restart can affect all application
 components and erase useful evidence. Health/readiness checks are separate from
 the user workflow and do not prove successful booking.
+
+<details>
+<summary>Telemetry and investigation tools</summary>
 
 ## 2. Signals, storage and investigation tools
 
@@ -100,6 +105,11 @@ Tempo connectivity and the small symptom dashboard are separate reviewed changes
 and [Grafana alert/dashboard PR #55](https://github.com/movie-reservation-platform-lab/movie-platform-infra/pull/55).
 Their existence is not proof of a particular live deployment.
 
+</details>
+
+<details>
+<summary>Source links by service</summary>
+
 ## 3. Public source map
 
 These are public, read-only entrypoints inspected for this guide. The pinned
@@ -119,3 +129,5 @@ Application repositories publish immutable artifacts and evidence. Environment
 control selects exact identities, governs ECR admission, and reviews deployment.
 Registry admission is separate from deployment; architecture documentation alone
 is not evidence that a particular release or optional backend is running.
+
+</details>

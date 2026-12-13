@@ -3,31 +3,16 @@
 Movie Reservation Platform Lab is an open-source learning platform for building
 a small movie reservation system as a production-shaped service ecosystem.
 
-The platform explores:
+## Current focus · Release one service independently
 
-- a reservation API and browser UI
-- an AI agent that can help users discover movies and request reservations
-- MCP tools that expose reservation and recommendation capabilities to agents
-- a Rust recommendation service for movie suggestions
-- AWS ECS/Fargate infrastructure, static frontend delivery, and safe teardown
-- platform engineering practices around CI, observability, deployment gates, and
-  service boundaries
+The demo runs six application containers in one shared ECS task. We are splitting them into six ECS services so a release of the recommendation API can leave the booking flow running. Each service will have its own CodePipeline V2 pipeline generated from a shared definition. CodeBuild will run the platform checks and the service’s own tests.
 
-The goal is not only to build the application, but to make the engineering
-tradeoffs visible: repository boundaries, contract testing, telemetry,
-deployment gates, and safe service evolution.
+**First proof** — Release a healthy recommendation API to development without restarting the other five components. Then stop a faulty release, page its owner and verify recovery.
 
-## Direction
+[Start with the ECS split](https://github.com/movie-reservation-platform-lab/movie-platform-infra/issues/102) · [See the current architecture](https://github.com/movie-reservation-platform-lab/.github/blob/main/docs/architecture/README.md) · [Review the experiment](https://github.com/movie-reservation-platform-lab/movie-platform-infra/pull/128)
 
-The near-term focus is a production-shaped AWS demo that connects the public web
-UI, reservation API, Python agent, recommendation API, MCP integrations,
-distributed runtime observability, and a credible deployment/DORA observability
-model.
-
-This is still a learning lab, not a production service. Public CI should remain
-credential-free, application repositories should publish immutable artifacts,
-and platform infrastructure should consume pinned artifact references from an
-environment manifest.
+<details>
+<summary>Repositories and service ownership</summary>
 
 ## Repositories
 
@@ -37,26 +22,22 @@ environment manifest.
 - `movie-platform-infra`: standalone AWS CDK platform infrastructure
 - `movie-platform-environments`: environment manifests, promotion gates, and
   delivery telemetry model
-- `movie-reservation-service`: standalone NestJS reservation API
+- `movie-reservation-service`: standalone NestJS/TypeScript reservation API
+  extracted from `golden-path-ecs-template`
 - `movie-reservation-web`: standalone Vite/React reservation frontend
 - `movie-reservation-agent`: Python reservation agent
 - `movie-reservation-mcp`: MCP wrapper for reservation API capabilities
-- `movie-recommendation-service`: Rust recommendation API
+- `movie-recommendation-service`: Rust/Axum recommendation API derived from the
+  proven `axum_tools_random_api` demo branch
 - `movie-recommendation-mcp`: MCP wrapper for recommendation API capabilities
 
-## Current Status
+</details>
 
-The organization is being shaped incrementally. Core component repositories now
-exist; backlog is being moved into the correct trackers while the golden-path
-repository remains the migration source until extracted services pass CI and
-smoke checks.
-
-The local experimental baseline has already proven the end-to-end flow:
+## Request flow
 
 ```text
 browser -> Python agent -> recommendation MCP -> Rust recommendation API
                         -> reservation MCP -> NestJS reservation API
 ```
 
-That baseline is a reference for extraction and hardening work. It should not
-be treated as production readiness.
+Application CI publishes immutable artifacts. Infrastructure consumes pinned digests. The experiments used disposable environments. The full independent release exercise is still ahead.
