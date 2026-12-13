@@ -25,6 +25,9 @@ AWS resources or billing. It does not establish current deployment status,
 production readiness, or regulatory compliance. Prices must be refreshed for the
 selected region and purchasing agreement before presenting a financial estimate.
 
+<details>
+<summary>1. Implemented architecture and repository ownership</summary>
+
 ## 1. Implemented architecture and repository ownership
 
 The primary architecture repository is
@@ -92,6 +95,11 @@ formats and tables. This is not a fully normalized security dataset.
 Correlation is not an assurance that every trace was sampled or retained for as
 long as the audit record. Multiple distinct audit events can share a trace ID.
 
+</details>
+
+<details>
+<summary>2. Existing guarantees and limitations</summary>
+
 ## 2. Existing guarantees and limitations
 
 The implemented pipeline is useful security audit logging, but is not lossless
@@ -115,6 +123,11 @@ An outbox addresses atomic recording; transport, archive retention, access
 isolation, reconciliation, and recovery still require their own design. Failed
 attempts without a committed business transaction need an explicit recording
 policy too. See the [AWS transactional outbox pattern](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html).
+
+</details>
+
+<details>
+<summary>3. Candidate architectures</summary>
 
 ## 3. Candidate architectures
 
@@ -389,6 +402,11 @@ Keep the searchable copy rebuildable from the archive if the archive is intended
 to be the authoritative evidence store. A preferred query UI does not by itself
 establish durability or retention guarantees.
 
+</details>
+
+<details>
+<summary>4. Pricing mechanics that matter</summary>
+
 ## 4. Pricing mechanics that matter
 
 ### Collector capacity
@@ -449,6 +467,11 @@ Also account for selected encryption/key management, monitoring, CloudTrail
 configuration, cross-region transfer, support, and operational labour. A stream
 or self-hosted search service can introduce a baseline cost absent from a mostly
 usage-priced archive.
+
+</details>
+
+<details>
+<summary>5. Reproducible evaluation method</summary>
 
 ## 5. Reproducible evaluation method
 
@@ -518,6 +541,11 @@ Suggested leadership comparison columns: monthly infrastructure cost, operating
 hours/month, implementation effort, visibility delay, durability boundary,
 retention/isolation guarantees, and confidence in the estimate.
 
+</details>
+
+<details>
+<summary>6. Open decisions and next work</summary>
+
 ## 6. Open decisions and next work
 
 Before selecting an architecture, answer:
@@ -537,3 +565,5 @@ decisions, even when a managed product helps with several of them.
 
 This document intentionally approves no deployment, retention change, new
 service, migration, or claim of compliance.
+
+</details>
